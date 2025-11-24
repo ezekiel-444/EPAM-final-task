@@ -1,9 +1,15 @@
 class LoginPage {
-    // LOCATORS (XPath as required)
     get usernameInput() { return $("//input[@id='user-name']"); }
     get passwordInput() { return $("//input[@id='password']"); }
     get loginButton()   { return $("//input[@id='login-button']"); }
-    get errorMessage()  { return $("//h3[@data-test='error']"); }
+
+    get errorContainer() {
+        return $("//div[contains(@class, 'error-message-container')]");
+    }
+
+    get errorMessage() {
+        return this.errorContainer.$("h3");
+    }
 
     async open() {
         await browser.url("https://www.saucedemo.com/");
@@ -21,4 +27,6 @@ class LoginPage {
     }
 }
 
-module.exports = new LoginPage();
+module.exports = LoginPage;
+
+

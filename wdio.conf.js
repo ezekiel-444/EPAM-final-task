@@ -1,4 +1,6 @@
 exports.config = {
+
+   
     //
     // ====================
     // Runner Configuration
@@ -6,7 +8,7 @@ exports.config = {
     // WebdriverIO supports running e2e tests as well as unit and component tests.
     runner: 'local',
     //
-    // ==================
+    // ===========0=======
     // Specify Test Files
     // ==================
     // Define which test specs should run. The pattern is relative to the directory
@@ -21,7 +23,7 @@ exports.config = {
     // of the config file unless it's absolute.
     //
     specs: [
-       "./test/specs/**/*.js"
+       './test/**/*.spec.js'
     ],
     // Patterns to exclude.
     exclude: [
@@ -43,16 +45,23 @@ exports.config = {
     // and 30 processes will get spawned. The property handles how many capabilities
     // from the same test should run tests.
     //
-    maxInstances: 1,
+    maxInstances: 3,
     //
     // If you have trouble getting all important capabilities together, check out the
     // Sauce Labs platform configurator - a great tool to configure your capabilities:
     // https://saucelabs.com/platform/platform-configurator
     //
-    capabilities: [{
-        browserName: 'chrome'
-    },
-    {browserName:'MicrosoftEdge'}],
+    capabilities: [
+  {
+    maxInstances: 3,
+    browserName: 'chrome',
+  },
+  {
+    maxInstances: 3,
+    browserName: 'MicrosoftEdge',
+  }
+],
+
 
     //
     // ===================
@@ -61,7 +70,7 @@ exports.config = {
     // Define all options that are relevant for the WebdriverIO instance here
     //
     // Level of logging verbosity: trace | debug | info | warn | error | silent
-    logLevel: 'error',
+    logLevel: 'info',
     //
     // Set specific log levels per logger
     // loggers:
@@ -129,10 +138,9 @@ exports.config = {
     // Options to be passed to Mocha.
     // See the full list at http://mochajs.org/
     mochaOpts: {
-        ui: 'bdd',
+        ui: 'bdd',          
         timeout: 60000
     },
-
     //
     // =====
     // Hooks
